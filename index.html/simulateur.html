@@ -48,21 +48,35 @@
 
 <div class="page-content">
 
-  <p class="lede">Un calculateur à régler soi-même : un avion, une tour, et trois calculs enchaînés. <em>Aucun réglage n'est ajusté pour retrouver un résultat connu.</em> Changez les hypothèses et regardez ce qui en sort.</p>
+  <p class="lede">Un avion, une tour, trois calculs enchaînés : l'impact, l'incendie, la chute. <em>Choisissez vos hypothèses, lancez, et regardez ce qui en sort.</em></p>
 
-  <div class="sim-note"><strong>Ce que c'est, et ce que ce n'est pas.</strong> Le calcul repose sur des lois générales (conservation de l'énergie et de la quantité de mouvement, échauffement d'une masse d'acier) et sur les propriétés ordinaires de l'acier. Il n'utilise les conclusions d'aucun rapport sur le 11 Septembre. En contrepartie, il est grossier : la tour y est une pile d'étages, pas un bâtiment en trois dimensions. Il donne des ordres de grandeur, pas une preuve.</div>
+  <section class="sim-stage">
+    <div class="scene3d sim3d" id="stage"></div>
+    <div class="sim-stagebar">
+      <button class="tl-play" id="go" type="button">▶ Lancer</button>
+      <div class="sim-verdict" id="verdict"></div>
+      <div class="sim-counters"><div><span>Temps de chute</span><b id="cT">0,0 s</b></div><div><span>Vitesse du front</span><b id="cV">0 km/h</b></div><div><span>Étages écrasés</span><b id="cF">0</b></div></div>
+    </div>
+    <p class="scene3d-note"><strong>Modèle pédagogique.</strong> L'image en 3D illustre le résultat du calcul : ce n'est pas une simulation en trois dimensions. Le calcul ne connaît qu'une façon de rompre, l'acier devenu trop chaud pour porter. Il ignore notamment les planchers qui s'affaissent et tirent les façades vers l'intérieur, le mécanisme retenu par l'enquête officielle. <a href="#methode">Méthode, sources et limites ↓</a></p>
+  </section>
 
-  <div class="sim-presets">
-    <label>Bâtiment<select id="selB"></select></label>
-    <label>Avion<select id="selP"></select></label>
-  </div>
-  <div class="sim-quick">
-    <button class="step-btn" id="reset" type="button">Réglages de départ</button>
-    <button class="step-btn" id="worst" type="button">Tout contre la tour</button>
-    <button class="step-btn" id="best" type="button">Tout pour la tour</button>
-    <span>Sous chaque curseur, une flèche indique dans quel sens il joue : <i class="s-frag">▲ fragilise</i> ou <i class="s-sol">▲ renforce</i>.</span>
-  </div>
+  <div class="sim-easy" id="easy"></div>
 
+  <div class="section-label">Scénarios prêts à jouer</div>
+  <div class="sim-scen" id="scen"></div>
+
+  <details class="sim-adv">
+    <summary>Réglages avancés et détail du calcul</summary>
+    <div class="sim-presets">
+      <label>Bâtiment<select id="selB"></select></label>
+      <label>Avion<select id="selP"></select></label>
+    </div>
+    <div class="sim-quick">
+      <button class="step-btn" id="reset" type="button">Réglages de départ</button>
+      <button class="step-btn" id="worst" type="button">Tout contre la tour</button>
+      <button class="step-btn" id="best" type="button">Tout pour la tour</button>
+      <span>Sous chaque curseur : <i class="s-frag">▲ fragilise</i> ou <i class="s-sol">▲ renforce</i>.</span>
+    </div>
   <div class="sim-grid">
     <div class="sim-col">
       <section class="sim-step">
@@ -104,14 +118,10 @@
       </section>
     </div>
 
-    <div class="sim-col sim-sticky">
-      <div class="sim-verdict" id="verdict"></div>
-      <canvas id="tower" width="360" height="560" aria-label="Schéma de la tour"></canvas>
-      <div class="sim-counters"><div><span>Temps</span><b id="cT">0,0 s</b></div><div><span>Vitesse du front</span><b id="cV">0 km/h</b></div><div><span>Étages écrasés</span><b id="cF">0</b></div></div>
-      <button class="tl-play" id="play" type="button">▶ Voir la chute</button>
-      <p class="sim-legend">La hauteur est à l'échelle. La bille bleue tombe en chute libre depuis l'étage touché, pour comparer.</p>
-    </div>
   </div>
+  </div>
+
+  </details>
 
   <div class="section-label" style="margin-top:3.5rem">Les mots du simulateur</div>
   <div class="sim-method">
@@ -121,13 +131,38 @@
     <div><h3>Chute libre</h3><p>La chute d'un objet que rien ne freine. C'est la vitesse maximale possible : toute résistance rallonge la durée.</p></div>
   </div>
 
-  <div class="section-label">Comment le calcul est fait</div>
-  <div class="sim-method">
-    <div><h3>1 · Impact</h3><p>L'énergie de l'avion vaut ½ × masse × vitesse². Sectionner une colonne coûte un travail égal à la résistance de l'acier × la section × la largeur de la colonne. On compte combien de colonnes de façade se trouvent sur l'envergure, puis quelle part de l'énergie restante atteint le noyau. Ce dernier réglage est le plus incertain.</p></div>
-    <div><h3>2 · Incendie</h3><p>L'acier se rapproche de la température des gaz d'autant plus lentement qu'il est massif et isolé. En chauffant, il perd sa résistance : presque rien jusqu'à 400 °C, la moitié vers 600 °C, les neuf dixièmes vers 800 °C. L'étage cède quand la résistance restante passe sous la charge à porter.</p></div>
-    <div><h3>3 · Chute</h3><p>Le bloc supérieur tombe d'un étage, heurte le plancher suivant et l'entraîne (choc mou). À chaque étage, les colonnes absorbent une partie de l'énergie en s'écrasant. Si elles en absorbent plus que la chute n'en apporte, tout s'arrête. C'est le réglage qui sépare les deux camps.</p></div>
+
+  <div class="section-label" id="methode">Méthode et sources</div>
+  <div class="sim-note"><strong>D'où viennent les calculs.</strong> Les formules sont celles de la mécanique générale et des normes européennes de calcul des structures en acier (Eurocodes). Les dimensions de la tour et de l'avion viennent des rapports techniques publics de la FEMA et du NIST. Aucun réglage n'a été ajusté pour retrouver un résultat connu, et le modèle ne reprend la conclusion d'aucun rapport. Il n'a été relu par aucun ingénieur : c'est un outil pour comprendre, pas une expertise.</div>
+
+  <div class="sim-method sim-formulas">
+    <div><h3>1 · Impact</h3>
+      <p class="f">E = ½ · m · v²</p><p>Énergie de l'avion (m en kg, v en m/s).</p>
+      <p class="f">W = σ · k · A · b</p><p>Travail pour sectionner une colonne : résistance de l'acier σ, majorée de k = 1,5 pour un choc rapide, × section A × largeur b.</p>
+      <p class="f">n = envergure ÷ entraxe × 0,8</p><p>Colonnes de façade dans l'emprise de l'avion. Une part η de l'énergie restante atteint le noyau.</p>
+      <p class="f">R = Σ part × marge × (1 − coupées)</p><p>Réserve de l'étage : ce qu'il peut porter, divisé par ce qu'il porte.</p></div>
+    <div><h3>2 · Incendie</h3>
+      <p class="f">Δθ = (A/V) ÷ (c · ρ) · ḣ · Δt</p><p>Échauffement de l'acier nu (EN 1993-1-2, § 4.2.5.1), où ḣ additionne convection et rayonnement :</p>
+      <p class="f">ḣ = 25 · (θg − θ) + 0,7 · σ<sub>SB</sub> · (T<sub>g</sub>⁴ − T⁴)</p>
+      <p class="f">Δθ = λ · (A/V) · (θg − θ) ÷ (d · c · ρ · (1 + φ/3)) · Δt</p><p>Acier protégé par un isolant d'épaisseur d et de conductivité λ (§ 4.2.5.2).</p>
+      <p class="f">R(t) = Σ part × marge × (1 − coupées) × k(θ)</p><p>k(θ) est la résistance résiduelle de l'acier (EN 1993-1-2, tableau 3.1). L'étage cède quand R passe sous 1.</p></div>
+    <div><h3>3 · Chute</h3>
+      <p class="f">v² = v₀² + 2 · g · h − 2 · W<sub>p</sub> ÷ m</p><p>Le bloc tombe d'un étage de hauteur h ; les colonnes absorbent W<sub>p</sub> en s'écrasant.</p>
+      <p class="f">W<sub>p</sub> = λ · R₀ · P · h</p><p>P est le poids que portait l'étage, R₀ sa réserve d'origine, λ la part de cette capacité réellement mobilisée pendant l'écrasement.</p>
+      <p class="f">v′ = v · m ÷ (m + m<sub>étage</sub>)</p><p>Choc mou avec le plancher suivant : la quantité de mouvement se conserve, la masse grossit. Si v² devient négatif, la chute s'arrête.</p></div>
   </div>
-  <div class="sim-note"><strong>Ce que le modèle ignore.</strong> Les planchers qui s'affaissent et tirent les façades vers l'intérieur (le mécanisme retenu par l'enquête officielle), le basculement du bloc supérieur, la répartition réelle des charges entre colonnes, la forme exacte de l'incendie, et tout ce qui concerne le WTC 7. L'étage touché n'agit que sur la chute : le modèle donne la même marge de sécurité à tous les étages. Si votre résultat diffère de ce qui s'est produit, cela peut venir de vos hypothèses, des limites du modèle, ou des deux.</div>
+
+  <div class="sim-example" id="example"></div>
+
+  <div class="sim-tablewrap"><table class="sim-table"><thead><tr><th>Paramètre</th><th>Valeur</th><th>Origine</th><th>Fiabilité</th></tr></thead><tbody id="ptable"></tbody></table></div>
+  <p class="sim-legend" style="text-align:left"><b class="t-S">Sourcé</b> : valeur mesurée, tirée d'un document public. <b class="t-O">Ordre de grandeur</b> : estimation raisonnable, discutable à 30 % près ou plus. <b class="t-H">Hypothèse</b> : aucune mesure, c'est à vous de régler.</p>
+
+  <div class="sim-method">
+    <div><h3>Références</h3><p>FEMA 403, <em>World Trade Center Building Performance Study</em>, chapitre 2 (mai 2002).<br>NIST NCSTAR 1 et 1-2, <em>Final Report on the Collapse of the World Trade Center Towers</em> (2005).<br>EN 1993-1-2, Eurocode 3 : calcul des structures en acier, comportement au feu.<br>EN 1991-1-2, Eurocode 1 : actions sur les structures exposées au feu.</p></div>
+    <div><h3>Le code</h3><p>Tout le calcul tient dans un fichier d'environ 150 lignes, lisible et commenté : <a href="https://github.com/arthurparoisgithu/et-pourquoi-pas-/blob/main/index.html/js/sim.js" target="_blank" rel="noopener">sim.js sur GitHub</a>. Vous pouvez le relire, le corriger ou le refaire à la main.</p></div>
+    <div><h3>Ce que le modèle ignore</h3><p>L'affaissement des planchers et la traction qu'ils exercent sur les façades, le basculement du bloc supérieur, la répartition réelle des charges entre colonnes, la forme et le déplacement de l'incendie, le WTC 7. La marge de sécurité est supposée identique à tous les étages.</p></div>
+  </div>
+  <div class="sim-note"><strong>Comment lire un résultat.</strong> Si le modèle dit « la tour tient » alors qu'elle est tombée, trois explications sont possibles : vos hypothèses, un mécanisme que le modèle ignore, ou une erreur du modèle. Il ne permet pas de trancher entre elles. Il sert à voir quelles hypothèses pèsent le plus lourd.</div>
 
 </div>
 
@@ -163,7 +198,8 @@ function toggle(el) {
 }
 </script>
 <script type="module">
-import { simulate, steelStrength, BUILDINGS, PLANES, DEFAULTS, G } from './js/sim.js';
+import { simulate, steelStrength, BUILDINGS, PLANES, DEFAULTS, PARAMS, G } from './js/sim.js';
+import { create } from './js/sim3d.js';
 const $ = (s) => document.querySelector(s);
 const S = [ // groupe, clé, libellé, min, max, pas, facteur, unité, sens (+1 fragilise, -1 renforce, 0 neutre)
  ['impact','hitFloor','Étage touché',1,109,1,1,'',0],
@@ -179,13 +215,19 @@ const S = [ // groupe, clé, libellé, min, max, pas, facteur, unité, sens (+1 
  ['collapse','lambda','Énergie absorbée par les colonnes en s\'écrasant',0,1,0.01,100,'% de leur capacité',-1],
  ['collapse','ejected','Masse projetée hors de la tour à chaque étage',0,0.8,0.01,100,'%',-1],
 ];
-let p = {}, R = null, anim = null, fireAnim = null;
+let p = {}, R = null, anim = null, fireAnim = null, replay = null, easy = {};
 const fr = (x, d = 0) => x.toLocaleString('fr-FR', { maximumFractionDigits: d, minimumFractionDigits: d });
 for (const [k, o] of Object.entries(BUILDINGS)) $('#selB').add(new Option(o.label, k));
 for (const [k, o] of Object.entries(PLANES)) $('#selP').add(new Option(o.label, k));
-function load(mode) {
-  p = { ...BUILDINGS[$('#selB').value], ...PLANES[$('#selP').value], ...DEFAULTS };
-  p.hitFloor = Math.round(p.floors * 0.87);
+const view = create($('#stage'), {
+  onFire: (t) => { $('#fireT').value = t; fireAt(t); },
+  onFall: (t) => { counters(t); fallChart(t); },
+  onEnd: () => { $('#go').textContent = '↻ Rejouer'; },
+});
+function load(mode, keep) {
+  const hf = p.hitFloor;
+  p = { ...BUILDINGS[$('#selB').value], ...PLANES[$('#selP').value], ...DEFAULTS, ...(keep || {}) };
+  p.hitFloor = keep && keep.hitFloor ? keep.hitFloor : Math.min(p.floors - 1, Math.round(p.floors * 0.87));
   if (mode) for (const [, key, , mn, mx, , , , sense] of S) if (sense) p[key] = (sense > 0) === (mode === 'worst') ? mx : mn;
   build(); run();
 }
@@ -204,7 +246,8 @@ function build() {
 }
 function run() {
   cancelAnimationFrame(anim); clearInterval(fireAnim); fireAnim = null; $('#firePlay').textContent = '▶ Lancer le feu';
-  p.force = $('#force').checked; R = simulate(p);
+  p.force = $('#force').checked; R = simulate(p); view.set(p, R); $('#go').textContent = '▶ Lancer'; counters(0);
+  clearTimeout(replay); if (window.__auto) replay = setTimeout(() => view.play(), 350);
   const cls = (ok) => (ok ? 'is-ok' : 'is-ko');
   $('#r1').innerHTML = `<p>Énergie de l'impact : <b>${fr(R.E / 1e9, 2)} GJ</b>, soit l'équivalent de ${fr(R.TNT * 1000)} kg de TNT.</p>
     <p>Colonnes sectionnées : <b>${fr(R.cutP)}</b> sur ${p.nPerim} en façade, <b>${fr(R.cutC)}</b> sur ${p.nCore} dans le noyau.</p>
@@ -226,9 +269,8 @@ function run() {
   v.className = 'sim-verdict ' + (fell ? 'is-ko' : 'is-ok');
   v.innerHTML = fell ? `<b>Effondrement total</b><span>${R.tFail === null ? 'rupture supposée' : R.tFail === 0 ? 'dès l\'impact' : 'après ' + fr(R.tFail) + ' min d\'incendie'} · ${fr(c.time, 1)} s de chute</span>` :
     c ? `<b>Effondrement arrêté</b><span>l'étage cède, mais la chute s'arrête après ${c.floorsCrushed} étage${c.floorsCrushed > 1 ? 's' : ''}</span>` : `<b>La tour tient</b><span>réserve finale ${fr(R.reserveEnd, 2)} (limite : 1)</span>`;
-  $('#play').disabled = !c;
   const ft = $('#fireT'); ft.max = p.fireDur; ft.value = R.tFail ? Math.min(p.fireDur, Math.round(R.tFail)) : p.fireDur;
-  fireAt(+ft.value); fallChart(); tower(0);
+  fireAt(+ft.value); fallChart(); example(); syncEasy();
 }
 // ───── incendie : plan de l'étage ─────
 function heat(T) { // gris → brun → orange → jaune pâle
@@ -236,9 +278,9 @@ function heat(T) { // gris → brun → orange → jaune pâle
   for (let i = 1; i < st.length; i++) if (T <= st[i][0]) { const [a, ca] = st[i - 1], [b, cb] = st[i], u = Math.max(0, (T - a) / (b - a)); return `rgb(${ca.map((v, k) => Math.round(v + (cb[k] - v) * u)).join(',')})`; }
   return 'rgb(255,241,201)';
 }
-function at(t) { const c = R.curve; return c[Math.min(c.length - 1, Math.round((t * 60) / 30))]; }
+function at(t) { const c = R.curve; return c[Math.max(0, Math.min(c.length - 1, Math.round(t * 2)))]; }
 function fireAt(t) {
-  const [, r, Tb, Tp] = at(t), cv = $('#plan'), x = cv.getContext('2d'), W = cv.width, m = 46, L = W - 2 * m;
+  const [, r, Tb, Tp, Tcb, Tcp] = at(t), cv = $('#plan'), x = cv.getContext('2d'), W = cv.width, m = 46, L = W - 2 * m;
   x.clearRect(0, 0, W, W);
   const zone = p.fireShare * L, glow = Math.min(1, (p.gasTemp - 200) / 1000) * Math.min(1, t / 3 + 0.15);
   if (t > 0 && zone > 0) { const g = x.createLinearGradient(0, m, 0, m + zone); g.addColorStop(0, `rgba(240,120,40,${0.5 * glow})`); g.addColorStop(1, `rgba(200,70,30,${0.22 * glow})`); x.fillStyle = g; x.fillRect(m, m, L, zone); }
@@ -256,7 +298,7 @@ function fireAt(t) {
   for (const [X, Y, kind, a, i, gxx] of cols) {
     n++;
     const cut = kind === 'p' ? a === 0 && Math.abs(i - (side - 1) / 2) < cutSide / 2 : a * gxx + (i < gxx / 2 ? gxx / 2 - 1 - i : i) * 0 + rank(a, i, gxx) < cutCore;
-    const inFire = Y - m <= zone + 0.5, bare = (n * 0.618) % 1 < p.stripped, T = inFire && t > 0 ? (bare ? Tb : Tp) : 20;
+    const inFire = Y - m <= zone + 0.5, bare = (n * 0.618) % 1 < p.stripped, T = inFire && t > 0 ? (kind === 'p' ? (bare ? Tb : Tp) : (bare ? Tcb : Tcp)) : 20;
     const s = kind === 'p' ? 4 : 7;
     if (cut) { x.strokeStyle = '#f08a6c'; x.lineWidth = 1.6; x.beginPath(); x.moveTo(X - s, Y - s); x.lineTo(X + s, Y + s); x.moveTo(X + s, Y - s); x.lineTo(X - s, Y + s); x.stroke(); }
     else { x.fillStyle = heat(T); x.fillRect(X - s / 2, Y - s / 2, s, s); if (T > 500) { x.fillStyle = `rgba(255,170,60,${Math.min(0.35, (T - 500) / 1500)})`; x.beginPath(); x.arc(X, Y, s * 1.6, 0, 7); x.fill(); } }
@@ -309,38 +351,62 @@ function fallChart(tNow = 0) {
   x.fillStyle = '#e5ac3e'; const last = c.trace[c.trace.length - 1]; x.fillText(c.arrested ? 'arrêt' : 'ce calcul', Math.min(W - 70, X(last[0]) + 6), Math.min(H - m.b - 6, Y(h0 - last[1]) - 6));
   if (tNow > 0) { const [y] = posAt(Math.min(tNow, c.time)); x.fillStyle = '#fff'; x.beginPath(); x.arc(X(Math.min(tNow, c.time)), Y(h0 - y), 4.5, 0, 7); x.fill(); }
 }
-function tower(tSec) {
-  const cv = $('#tower'), x = cv.getContext('2d'), W = cv.width, H = cv.height; x.clearRect(0, 0, W, H); x.textAlign = 'left';
-  const Ht = p.floors * p.storyH, sc = (H - 60) / Math.max(Ht, 120), gy = H - 24, tw = Math.max(26, 64 * sc), cx = W / 2 - 10, yOf = (h) => gy - h * sc;
-  x.fillStyle = '#2a2733'; x.fillRect(20, gy, W - 40, 2);
-  const c = R.collapse; let drop = 0, vel = 0, idx = 0;
-  if (c && tSec > 0) [drop, vel, idx] = posAt(Math.min(tSec, c.time));
-  const hHit = p.hitFloor * p.storyH, lowTop = hHit - drop;
-  x.fillStyle = '#5c5968'; x.fillRect(cx - tw / 2, yOf(lowTop), tw, lowTop * sc);
-  if (drop > 0) { const dust = Math.min(26, 6 + drop * sc * 0.12); const g = x.createRadialGradient(cx, yOf(lowTop), 2, cx, yOf(lowTop), tw / 2 + dust); g.addColorStop(0, 'rgba(240,138,108,0.75)'); g.addColorStop(1, 'rgba(184,176,162,0)'); x.fillStyle = g; x.fillRect(cx - tw / 2 - dust, yOf(lowTop) - dust * 0.6, tw + 2 * dust, dust * 1.1); }
-  x.fillStyle = '#8d8a96'; x.fillRect(cx - tw / 2, yOf(Ht - drop), tw, (Ht - hHit) * sc);
-  x.strokeStyle = 'rgba(255,255,255,0.12)'; x.lineWidth = 1;
-  for (let f = 10; f < p.floors; f += 10) { const h = f * p.storyH; if (f > p.hitFloor || h < lowTop) { const y = yOf(h - (f > p.hitFloor ? drop : 0)); x.beginPath(); x.moveTo(cx - tw / 2, y); x.lineTo(cx + tw / 2, y); x.stroke(); } }
-  if (!drop) { x.fillStyle = '#e5ac3e'; x.fillRect(cx - tw / 2 - 4, yOf(hHit) - 2, tw + 8, 4); }
-  // bille en chute libre
-  const xb = cx - tw / 2 - 34; x.strokeStyle = 'rgba(74,128,181,0.35)'; x.setLineDash([3, 4]); x.beginPath(); x.moveTo(xb, yOf(hHit)); x.lineTo(xb, gy); x.stroke(); x.setLineDash([]);
-  const hb = Math.max(0, hHit - 0.5 * G * tSec * tSec); x.fillStyle = '#4a80b5'; x.beginPath(); x.arc(xb, yOf(hb) - 5, 5, 0, 7); x.fill();
-  x.fillStyle = '#b8b0a2'; x.font = '11px JetBrains Mono, monospace';
-  x.fillText(`étage ${p.hitFloor}`, cx + tw / 2 + 10, yOf(hHit) + 4); x.fillText(`${fr(hHit)} m`, cx + tw / 2 + 10, yOf(hHit) + 18); x.fillText(`${fr(Ht)} m`, cx + tw / 2 + 10, yOf(Ht - drop) + 10);
-  x.fillStyle = '#4a80b5'; x.fillText('chute', xb - 16, yOf(hHit) - 22); x.fillText('libre', xb - 16, yOf(hHit) - 10);
-  $('#cT').textContent = fr(c ? Math.min(tSec, c.time) : 0, 1) + ' s'; $('#cV').textContent = fr(vel * 3.6) + ' km/h'; $('#cF').textContent = c && tSec > 0 ? Math.min(idx + (tSec >= c.time ? 0 : 1), c.floorsCrushed) : 0;
-  if (c && tSec >= c.time && tSec > 0) $('#cF').textContent = c.floorsCrushed;
+function counters(tSec) {
+  const c = R.collapse; let vel = 0, idx = 0;
+  if (c && tSec > 0) [, vel, idx] = posAt(Math.min(tSec, c.time));
+  $('#cT').textContent = fr(c ? Math.min(Math.max(0, tSec), c.time) : 0, 1) + ' s'; $('#cV').textContent = fr(vel * 3.6) + ' km/h';
+  $('#cF').textContent = !c || tSec <= 0 ? 0 : tSec >= c.time ? c.floorsCrushed : Math.min(idx + 1, c.floorsCrushed);
 }
-$('#play').addEventListener('click', () => {
-  const c = R.collapse; if (!c) return; cancelAnimationFrame(anim);
-  const t0 = performance.now(), end = Math.max(c.time, c.freeFall) + 0.6;
-  const step = (now) => { const t = (now - t0) / 1000; tower(Math.max(0.001, t)); fallChart(t); if (t < end) anim = requestAnimationFrame(step); };
-  anim = requestAnimationFrame(step);
-});
+// ───── mode simple ─────
+const EASY = [
+  ['plane', 'L\'avion', [['light', 'Avion léger'], ['a320', 'Monocouloir'], ['b767', 'Gros-porteur'], ['b747', 'Très gros-porteur']]],
+  ['speed', 'Sa vitesse', [[400, 'Lente · 400 km/h'], [713, 'Vol 11 · 713 km/h'], [872, 'Vol 175 · 872 km/h']]],
+  ['fireDur', 'Durée du feu', [[30, '30 minutes'], [100, '1 h 40'], [240, '4 heures']]],
+  ['fireShare', 'Étendue du feu', [[0.25, 'Un quart de l\'étage'], [0.5, 'La moitié'], [1, 'Tout l\'étage']]],
+  ['stripped', 'L\'isolant de l\'acier', [[0, 'Intact'], [0.5, 'À moitié arraché'], [1, 'Arraché partout']]],
+  ['lambda', 'Les étages du dessous freinent', [[0.1, 'Peu'], [0.2, 'Moyennement'], [0.5, 'Beaucoup']]],
+];
+function buildEasy() {
+  const box = $('#easy'); box.innerHTML = '';
+  for (const [key, lab, opts] of EASY) {
+    const g = document.createElement('div'); g.className = 'sim-chips'; g.innerHTML = `<h3>${lab}</h3>`;
+    const row = document.createElement('div');
+    for (const [val, txt] of opts) { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = txt; b.dataset.key = key; b.dataset.val = val;
+      b.addEventListener('click', () => { window.__auto = true; if (key === 'plane') { $('#selP').value = val; load(null, { hitFloor: p.hitFloor, fireDur: p.fireDur, fireShare: p.fireShare, stripped: p.stripped, lambda: p.lambda }); } else { p[key] = val; build(); run(); } }); row.appendChild(b); }
+    g.appendChild(row); box.appendChild(g);
+  }
+  const g = document.createElement('div'); g.className = 'sim-chips'; g.innerHTML = `<h3>L'étage touché : <output id="efOut"></output></h3><input class="tl-range" id="ef" type="range" min="1" max="109" step="1" aria-label="Étage touché">`;
+  box.appendChild(g); $('#ef').addEventListener('input', (e) => { window.__auto = true; p.hitFloor = +e.target.value; build(); run(); });
+}
+function syncEasy() {
+  document.querySelectorAll('.chip').forEach((b) => { const k = b.dataset.key, cur = k === 'plane' ? $('#selP').value : p[k]; b.classList.toggle('active', String(cur) === b.dataset.val); });
+  const ef = $('#ef'); ef.max = p.floors - 1; ef.value = p.hitFloor; $('#efOut').textContent = p.hitFloor + 'e sur ' + p.floors;
+}
+const SCEN = [
+  ['Un avion léger', 'light', {}],
+  ['Un bombardier de 1945', 'b25', { hitFloor: 79 }],
+  ['Vol 11 · tour nord, 96e étage', 'b767', { speed: 713, hitFloor: 96, fireDur: 102 }],
+  ['Vol 175 · tour sud, 81e étage', 'b767', { speed: 872, hitFloor: 81, fireDur: 56 }],
+  ['Feu généralisé, isolant arraché', 'b767', { fireShare: 1, stripped: 1 }],
+  ['Un 747 à pleine vitesse', 'b747', { speed: 950 }],
+];
+for (const [txt, plane, o] of SCEN) { const b = document.createElement('button'); b.type = 'button'; b.className = 'step-btn'; b.textContent = txt; b.addEventListener('click', () => { window.__auto = true; $('#selB').value = 'wtc1'; $('#selP').value = plane; load(null, { hitFloor: 96, ...o }); $('#stage').scrollIntoView({ behavior: 'smooth', block: 'center' }); }); $('#scen').appendChild(b); }
+// ───── méthode : exemple chiffré et tableau ─────
+function example() {
+  const v = p.speed / 3.6;
+  $('#example').innerHTML = `<h3>Le calcul refait à la main, avec les réglages actuels</h3>
+   <p><b>Énergie de l'avion.</b> ½ × ${fr(p.planeMass)} kg × (${fr(v, 0)} m/s)² = <b>${fr(R.E / 1e9, 2)} GJ</b>.</p>
+   <p><b>Sectionner une colonne de façade.</b> ${fr(p.sigma)} MPa × ${fr(p.dyn, 1)} × ${fr(p.aPerim * 1e4)} cm² × ${fr(p.wPerim, 3)} m = <b>${fr(R.eP / 1e6, 2)} MJ</b>. L'énergie ne manque donc pas : c'est l'envergure qui limite, soit ${fr(p.span, 1)} m ÷ ${fr(p.spacing, 2)} m × 0,8 = <b>${fr(R.cutP)} colonnes</b>.</p>
+   <p><b>Réserve avant l'impact.</b> ${fr(p.shareCore * 100)} % × ${fr(p.sfCore, 2)} + ${fr((1 - p.shareCore) * 100)} % × ${fr(p.sfPerim, 2)} = <b>${fr(R.reserve0, 2)}</b>.</p>
+   <p><b>Réserve après l'impact.</b> ${fr(p.shareCore * 100)} % × ${fr(p.sfCore, 2)} × (1 − ${fr(R.cutC)}/${p.nCore}) + ${fr((1 - p.shareCore) * 100)} % × ${fr(p.sfPerim, 2)} × (1 − ${fr(R.cutP)}/${p.nPerim}) = <b>${fr(R.reserveImpact, 2)}</b>.</p>
+   <p><b>Chute d'un étage.</b> Elle apporte m × g × h = ${fr(R.mAbove / 1000)} t × 9,81 × ${fr(p.storyH, 2)} m = <b>${fr((R.mAbove * G * p.storyH) / 1e9, 2)} GJ</b>.</p>`;
+}
+$('#ptable').innerHTML = PARAMS.map(([a, b, c, t]) => `<tr><td>${a}</td><td>${b}</td><td>${c}</td><td><b class="t-${t}">${{ S: 'Sourcé', O: 'Ordre de grandeur', H: 'Hypothèse' }[t]}</b></td></tr>`).join('');
+$('#go').addEventListener('click', () => { window.__auto = true; view.play(); $('#go').textContent = '↻ Rejouer'; });
 $('#selB').addEventListener('change', () => load()); $('#selP').addEventListener('change', () => load()); $('#reset').addEventListener('click', () => load());
 $('#worst').addEventListener('click', () => load('worst')); $('#best').addEventListener('click', () => load('best')); $('#force').addEventListener('change', run);
-window.__sim = { fireAt, tower, fallChart, get R() { return R; } };
-load();
+window.__sim = { fireAt, fallChart, view, get R() { return R; } };
+buildEasy(); load();
 </script>
 </body>
 </html>
