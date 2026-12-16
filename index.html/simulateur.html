@@ -65,6 +65,19 @@
   <div class="section-label">Scénarios prêts à jouer</div>
   <div class="sim-scen" id="scen"></div>
 
+  <section class="sim-step sim-tilt">
+    <h2><span>4</span> Bascule ou descente ?</h2>
+    <p class="sim-plain">Si l'étage cède d'abord d'un seul côté, le bloc du dessus se met à pencher. La question : a-t-il le temps de basculer avant de descendre ?</p>
+    <div class="sim-viz">
+      <div><canvas id="tiltCv" width="440" height="360" aria-label="Vue de côté : le bloc supérieur s'incline"></canvas></div>
+      <div class="sim-side">
+        <label class="sim-slider"><span>Part de l'étage qui cède en premier</span><output id="tiltOut"></output><input type="range" id="tiltA" min="0.1" max="1" step="0.05" value="0.5"><i>à 100 %, tout cède en même temps : aucune rotation</i></label>
+        <button class="tl-play" id="tiltPlay" type="button">▶ Voir le bloc pencher</button>
+        <div class="sim-result" id="r4"></div>
+      </div>
+    </div>
+  </section>
+
   <details class="sim-adv">
     <summary>Réglages avancés et détail du calcul</summary>
     <div class="sim-presets">
@@ -150,6 +163,10 @@
       <p class="f">v² = v₀² + 2 · g · h − 2 · W<sub>p</sub> ÷ m</p><p>Le bloc tombe d'un étage de hauteur h ; les colonnes absorbent W<sub>p</sub> en s'écrasant.</p>
       <p class="f">W<sub>p</sub> = λ · R₀ · P · h</p><p>P est le poids que portait l'étage, R₀ sa réserve d'origine, λ la part de cette capacité réellement mobilisée pendant l'écrasement.</p>
       <p class="f">v′ = v · m ÷ (m + m<sub>étage</sub>)</p><p>Choc mou avec le plancher suivant : la quantité de mouvement se conserve, la masse grossit. Si v² devient négatif, la chute s'arrête.</p></div>
+    <div><h3>4 · Bascule</h3>
+      <p class="f">α = g · e ÷ (b²/12 + H²/3 + e²)</p><p>Accélération de rotation d'un bloc rigide de largeur b et de hauteur H, qui pivote à une distance e de son centre : couple du poids divisé par l'inertie.</p>
+      <p class="f">θ<sub>c</sub> = arctan(h ÷ (e + b/2))</p><p>Angle pour lequel le côté qui cède est descendu d'un étage et heurte le plancher du dessous.</p>
+      <p class="f">t = √(2 · θ<sub>c</sub> ÷ α)</p><p>Temps pour l'atteindre. Si les colonnes restantes sont surchargées (poids ÷ capacité ≥ 1), elles s'écrasent aussitôt et le bloc ne tourne que le temps d'une chute d'étage, √(2h/g).</p></div>
   </div>
 
   <div class="sim-example" id="example"></div>
@@ -198,7 +215,7 @@ function toggle(el) {
 }
 </script>
 <script type="module">
-import { simulate, steelStrength, BUILDINGS, PLANES, DEFAULTS, PARAMS, G } from './js/sim.js';
+import { simulate, steelStrength, tilt as tiltCalc, BUILDINGS, PLANES, DEFAULTS, PARAMS, G } from './js/sim.js';
 import { create } from './js/sim3d.js';
 const $ = (s) => document.querySelector(s);
 const S = [ // groupe, clé, libellé, min, max, pas, facteur, unité, sens (+1 fragilise, -1 renforce, 0 neutre)
@@ -270,7 +287,7 @@ function run() {
   v.innerHTML = fell ? `<b>Effondrement total</b><span>${R.tFail === null ? 'rupture supposée' : R.tFail === 0 ? 'dès l\'impact' : 'après ' + fr(R.tFail) + ' min d\'incendie'} · ${fr(c.time, 1)} s de chute</span>` :
     c ? `<b>Effondrement arrêté</b><span>l'étage cède, mais la chute s'arrête après ${c.floorsCrushed} étage${c.floorsCrushed > 1 ? 's' : ''}</span>` : `<b>La tour tient</b><span>réserve finale ${fr(R.reserveEnd, 2)} (limite : 1)</span>`;
   const ft = $('#fireT'); ft.max = p.fireDur; ft.value = R.tFail ? Math.min(p.fireDur, Math.round(R.tFail)) : p.fireDur;
-  fireAt(+ft.value); fallChart(); example(); syncEasy();
+  fireAt(+ft.value); fallChart(); example(); syncEasy(); tiltRun();
 }
 // ───── incendie : plan de l'étage ─────
 function heat(T) { // gris → brun → orange → jaune pâle
@@ -391,6 +408,40 @@ const SCEN = [
   ['Un 747 à pleine vitesse', 'b747', { speed: 950 }],
 ];
 for (const [txt, plane, o] of SCEN) { const b = document.createElement('button'); b.type = 'button'; b.className = 'step-btn'; b.textContent = txt; b.addEventListener('click', () => { window.__auto = true; $('#selB').value = 'wtc1'; $('#selP').value = plane; load(null, { hitFloor: 96, ...o }); $('#stage').scrollIntoView({ behavior: 'smooth', block: 'center' }); }); $('#scen').appendChild(b); }
+// ───── 4. bascule ou descente ─────
+let tiltAnim = null;
+function tiltDraw(theta, T) {
+  const cv = $('#tiltCv'), x = cv.getContext('2d'), W = cv.width, H = cv.height; x.clearRect(0, 0, W, H);
+  const sc = Math.min((W - 120) / T.b, (H - 150) / Math.max(T.hb, 40)), cx = W / 2, base = H - 96, bw = T.b * sc, bh = T.hb * sc;
+  x.fillStyle = '#5c5968'; x.fillRect(cx - bw / 2, base + 8, bw, 80);                                 // tour en dessous
+  x.strokeStyle = 'rgba(255,255,255,0.12)'; for (let i = 1; i < 5; i++) { x.beginPath(); x.moveTo(cx - bw / 2, base + 8 + i * 16); x.lineTo(cx + bw / 2, base + 8 + i * 16); x.stroke(); }
+  const px = cx - T.e * sc, a = T.a;                                                                   // pivot = centre de l'appui restant
+  x.fillStyle = 'rgba(240,120,40,0.35)'; x.fillRect(cx + bw / 2 - a * bw, base, a * bw, 8);          // côté qui cède
+  x.fillStyle = '#c9c2b4'; x.fillRect(cx - bw / 2, base, (1 - a) * bw, 8);                            // appui restant
+  x.save(); x.translate(px, base); x.rotate(theta); x.fillStyle = '#8d8a96'; x.fillRect(-(bw / 2 - T.e * sc), -bh, bw, bh);
+  x.strokeStyle = 'rgba(255,255,255,0.14)'; for (let i = 1; i < Math.round(T.hb / 15); i++) { const y = -bh * i / Math.round(T.hb / 15); x.beginPath(); x.moveTo(-(bw / 2 - T.e * sc), y); x.lineTo(bw / 2 + T.e * sc, y); x.stroke(); }
+  x.fillStyle = '#e5ac3e'; x.beginPath(); x.arc(T.e * sc, -bh / 2, 5, 0, 7); x.fill(); x.restore();
+  x.fillStyle = '#e5ac3e'; x.beginPath(); x.arc(px, base, 4, 0, 7); x.fill();
+  x.font = '10px JetBrains Mono, monospace'; x.fillStyle = '#8a8177'; x.textAlign = 'center';
+  x.fillStyle = '#eae5dd'; if (a < 0.85) x.fillText('appui restant', cx - bw / 2 + ((1 - a) * bw) / 2, base + 34); if (a > 0.15) { x.fillStyle = '#f0a070'; x.fillText('côté qui cède', cx + bw / 2 - (a * bw) / 2, base + 52); }
+  x.textAlign = 'left'; x.fillStyle = '#e5ac3e'; x.fillText('inclinaison : ' + fr((theta * 180) / Math.PI, 1) + '°', 14, 20);
+  if (T.thetaOut !== null) { x.fillStyle = '#f08a6c'; x.fillText('pour verser : ' + fr(T.deg(T.thetaOut)) + '°', 14, 36); }
+}
+function tiltRun() {
+  if (!p.floors) return; cancelAnimationFrame(tiltAnim);
+  const a = +$('#tiltA').value, T = tiltCalc(p, a); window.__tilt = T; $('#tiltOut').textContent = fr(a * 100) + ' %';
+  const d = (r) => fr(T.deg(r), 1);
+  $('#r4').innerHTML = a >= 0.999 ? '<p>Tout l\'étage cède en même temps : le bloc descend droit, sans tourner.</p>' :
+   `<p>Le bloc du dessus mesure <b>${fr(T.hb)} m</b> de haut pour ${fr(T.b)} m de large.</p>
+    <p>Les colonnes restantes reçoivent tout son poids, soit <b>${fr(T.overload * 100)} %</b> de leur capacité. ${T.overload >= 1 ? '<b>Elles sont dépassées et s\'écrasent aussitôt</b> : le bloc ne tourne que le temps de tomber d\'un étage.' : 'Elles tiennent : le bloc pivote jusqu\'à ce que le côté qui cède heurte le plancher du dessous.'}</p>
+    <p class="is-ok">Inclinaison atteinte : <b>${d(T.theta)}°</b> en ${fr(T.tOnset, 1)} s. Ensuite, le bloc repose à nouveau sur l'étage du dessous et la chute de l'étape 3 commence.</p>
+    <p>${T.thetaOut === null ? 'Ce bloc est trop trapu pour verser : même couché, son centre de gravité resterait au-dessus de la tour.' : `Pour que son centre de gravité sorte de l'emprise de la tour, il faudrait <b>${fr(T.deg(T.thetaOut))}°</b>, soit ${fr(T.thetaOut / Math.max(T.theta, 1e-6))} fois plus.`}</p>
+    <p style="color:var(--text3);font-size:0.78rem">Le calcul s'arrête au premier contact : il ne suit pas la rotation pendant la suite de la chute, où le bloc se disloque.</p>`;
+  tiltDraw(T.theta, T);
+}
+$('#tiltA').addEventListener('input', tiltRun);
+$('#tiltPlay').addEventListener('click', () => { const T = window.__tilt; if (!T) return; cancelAnimationFrame(tiltAnim); const t0 = performance.now(), dur = Math.max(0.4, T.tOnset) * 1000;
+  const step = (now) => { const u = Math.min(1, (now - t0) / dur); tiltDraw(T.theta * u * u, T); if (u < 1) tiltAnim = requestAnimationFrame(step); }; tiltAnim = requestAnimationFrame(step); });
 // ───── méthode : exemple chiffré et tableau ─────
 function example() {
   const v = p.speed / 3.6;

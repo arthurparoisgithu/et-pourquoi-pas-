@@ -1143,6 +1143,8 @@ footer p {
 .sim-counters b { display: block; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 1.25rem; color: var(--text); font-variant-numeric: tabular-nums; }
 @media(max-width:780px) { .sim-viz { grid-template-columns: 1fr; } .e-row { grid-template-columns: 1fr auto; } .e-row div { grid-column: 1 / -1; order: 3; } }
 
+.sim-tilt { margin-bottom: 2.5rem; }
+#tiltCv { width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--void); }
 .sim-stage { border: 1px solid var(--border2); border-radius: var(--radius-lg); overflow: hidden; background: radial-gradient(ellipse at 50% 10%, #1d1a27 0%, var(--surface) 55%, var(--void) 100%); margin-bottom: 2rem; }
 .sim3d { height: clamp(420px, 62vw, 680px); }
 .sim3d-cap { position: absolute; left: 1.25rem; right: 1.25rem; bottom: 4.2rem; max-width: 560px; margin: 0 auto; text-align: center; font-size: 0.95rem; line-height: 1.6; color: var(--text); background: rgba(8,7,11,0.82); border: 1px solid var(--border3); border-radius: var(--radius); padding: 0.8rem 1.1rem; pointer-events: none; }

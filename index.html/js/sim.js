@@ -133,3 +133,25 @@ export const PARAMS = [
  ['Énergie absorbée par les colonnes écrasées', '20 % de leur capacité × la hauteur d\'étage', 'c\'est le point débattu entre ingénieurs : à régler', 'H'],
  ['Masse projetée hors de la tour', '20 % par étage', 'aucune mesure : à régler', 'H'],
 ];
+
+// ───── 4. BASCULE OU DESCENTE ? ─────
+// Le bloc supérieur est traité comme un solide rigide. Une part `a` de l'étage cède d'abord, d'un seul côté ;
+// le bloc pivote autour du centre de la partie restée intacte. On compare la rotation à la descente.
+export function tilt(p, a) {
+  const b = p.side, hb = (p.floors - p.hitFloor) * p.storyH, h = p.storyH;
+  const R0 = p.shareCore * p.sfCore + (1 - p.shareCore) * p.sfPerim;
+  const e = (a * b) / 2;                                   // bras de levier : écart entre le centre du bloc et l'appui restant
+  const k2 = (b * b) / 12 + (hb * hb) / 3 + e * e;         // moment d'inertie / masse, autour du pivot (théorème de Huygens)
+  const alpha = (G * e) / k2;                              // accélération angulaire, rad/s² : couple m·g·e divisé par l'inertie
+  const overload = 1 / Math.max(1e-6, (1 - a) * R0);       // poids du bloc / capacité des colonnes restantes
+  const thetaC = Math.atan(h / (e + b / 2));               // angle pour lequel le côté qui cède est descendu d'un étage
+  const tDrop = Math.sqrt((2 * h) / G);                    // chute libre d'un étage
+  let tOnset, theta;
+  if (a >= 0.999) { tOnset = 0; theta = 0; }               // tout cède en même temps : aucune rotation
+  else if (overload >= 1) { tOnset = tDrop; theta = Math.min(thetaC, 0.5 * alpha * tDrop * tDrop); }  // l'appui restant s'écrase aussitôt
+  else { tOnset = Math.sqrt((2 * thetaC) / alpha); theta = thetaC; }                                    // l'appui tient : rotation jusqu'au contact
+  // angle à atteindre pour que le centre de gravité sorte de l'emprise de la tour, côté qui cède
+  let thetaOut = null; const reach = Math.hypot(e, hb / 2), need = b / 2 + e;
+  if (reach > need) { for (let t = 0; t < Math.PI / 2; t += 0.002) if (e * Math.cos(t) + (hb / 2) * Math.sin(t) >= need) { thetaOut = t; break; } }
+  return { a, b, hb, e, alpha, overload, thetaC, theta, tOnset, tDrop, thetaOut, omega: alpha * tOnset, deg: (x) => (x * 180) / Math.PI };
+}
