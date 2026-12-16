@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>L'impact au Pentagone — Dossier 11·09</title>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <div class="progress-bar" id="progressBar"></div>
@@ -13,6 +13,7 @@
     <a href="index.html" class="site-logo">Dossier <span>11 · 09 · 2001</span></a>
     <nav>
       <a href="premisse.html">Prémisse</a>
+      <a href="chronologie.html">Chronologie</a>
       <a href="acier.html">Acier</a>
       <a href="wtc7.html">WTC 7</a>
       <a href="pilotes.html">Pilotes</a>
@@ -25,13 +26,16 @@
       <a href="pentagon.html" class="active">Pentagone</a>
       <a href="vol93.html">Vol 93</a>
       <a href="ecole.html">École</a>
+      <a href="enquete.html">Enquête</a>
+      <a href="defense-aerienne.html">Défense aérienne</a>
+      <a href="en-bref.html">En bref</a>
       <a href="sources.html">Sources</a>
     </nav>
   </div>
 </header>
 
 <div class="page-hero">
-  <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1501466044931-62695aada8e9?w=1200&q=80')"></div>
+  <div class="page-hero-bg" style="background-image:url('img/pentagon_aerial.jpg')"></div>
   <div class="page-hero-overlay"></div>
   <div class="page-hero-num">10</div>
   <div class="page-hero-content">
@@ -48,11 +52,10 @@
       <div class="col-header"><span class="badge badge-alt">Thèse alternative</span></div>
 
       <p>Les premières photographies montrent un orifice d'entrée d'environ 18–20 mètres dans la façade du Pentagone — bien inférieur à l'envergure de 38 mètres du Boeing 757-200 (vol American Airlines 77). Thierry Meyssan (<em>L'Effroyable Imposture</em>, 2002) a été le premier à théoriser qu'il s'agissait d'un missile air-sol ou d'un avion militaire plus petit. L'absence de débris visibles de grandes dimensions de l'appareil dans les photographies initiales a renforcé cette thèse.</p>
-
-      <figure class="content-image fade-in">
-        <img src="https://images.unsplash.com/photo-1599930113854-d6d7fd521f10?w=800&q=80" alt="Bâtiment militaire fortifié">
-        <figcaption>Le Pentagone, quartier général du Département de la Défense des États-Unis.</figcaption>
-      </figure>
+          <figure class="content-image fade-in is-archive ">
+            <img src="img/pentagon_aerial.jpg" alt="La façade ouest du Pentagone, trois jours après l&#x27;impact." loading="lazy">
+            <figcaption>La façade ouest du Pentagone, trois jours après l'impact.<span class="credit">Tech. Sgt. Cedric H. Rudisill · Département de la Défense, 14 sept. 2001</span></figcaption>
+          </figure>
 
       <p>Par ailleurs, le FBI a saisi rapidement les bandes magnétiques de nombreuses caméras de surveillance aux alentours du Pentagone : la station-service Citgo voisine, l'hôtel Sheraton, et d'autres établissements. Les seules images publiées initialement (en 2002) montraient des séquences très courtes et peu explicites d'un objet indistinct percutant le bâtiment. Cette confiscation rapide a alimenté les soupçons.</p>
 
@@ -81,8 +84,24 @@
 
   </div>
 
+  <section class="scene3d-block fade-in" aria-label="Les trois dernières minutes du vol 77">
+    <div class="scene3d-head"><div class="section-label">Vue 3D · la trajectoire</div><h3>Les trois dernières minutes du vol 77</h3></div>
+    
+    <div class="scene3d" data-scene="pentagon"></div>
+    <p class="scene3d-note"><strong>Schéma simplifié</strong> d'après le rapport de la Commission et l'étude de trajectoire du NTSB (2002) : virage de 330° par la droite commencé vers 2 100 m, terminé vers 670 m, puis descente à pleine puissance jusqu'à la façade ouest. Le Pentagone est agrandi pour rester lisible ; le cap final est approximatif.</p>
+  </section>
+
 </div>
 
+
+<section class="page-sources" id="sources-page">
+  <div class="page-sources-inner">
+    <h2>Sources de cette page</h2>
+    <ol><li><span><a href="https://9-11commission.gov/report/" target="_blank" rel="noopener">Commission 9/11 — Rapport final officiel (PDF téléchargeable)</a> <span class="src-kind">· Rapport officiel</span></span></li><li><span><a href="https://pilotsfor911truth.org/techpaperAA77/" target="_blank" rel="noopener">Pilots for 9/11 Truth — Analyse FDR vol AA77 / Pentagone</a> <span class="src-kind">· Analyse alternative · données boîtes noires</span></span></li><li><span><a href="https://skeptoid.com/episodes/354" target="_blank" rel="noopener">Skeptoid — Le Pentagone et le missile : démontage de la théorie</a> <span class="src-kind">· Fact-check · Pentagone</span></span></li><li><span><a href="https://vault.fbi.gov/9-11-attacks-investigation-and-related-materials" target="_blank" rel="noopener">FBI Vault — Dossiers déclassifiés sur les attaques du 11/09</a> <span class="src-kind">· Documents officiels FOIA</span></span></li></ol>
+    <a class="src-all" href="sources.html">Voir l'index complet des sources →</a>
+    <p class="src-credits"><strong>Images :</strong> <a href="https://commons.wikimedia.org/wiki/File:Damaged_Pentagon_2001-09-14_(aerial_photograph).jpg" target="_blank" rel="noopener">Tech. Sgt. Cedric H. Rudisill · Département de la Défense, 14 sept. 2001</a> (domaine public). Fichiers issus de Wikimedia Commons.</p>
+  </div>
+</section>
 <div class="page-nav">
   <a href="israeliens.html" class="page-nav-prev">
     <span class="page-nav-label">Précédent</span>
@@ -121,5 +140,6 @@ function toggle(el) {
   el.classList.toggle('open', !isOpen);
 }
 </script>
+<script type="module" src="js/scenes.js"></script>
 </body>
 </html>

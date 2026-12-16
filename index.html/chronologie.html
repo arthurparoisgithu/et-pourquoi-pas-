@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chronologie du 11 septembre 2001 — Dossier 11·09</title>
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="site-logo">Dossier <span>11 · 09 · 2001</span></a>
+    <nav>
+      <a href="premisse.html">Prémisse</a>
+      <a href="chronologie.html" class="active">Chronologie</a>
+      <a href="acier.html">Acier</a>
+      <a href="wtc7.html">WTC 7</a>
+      <a href="pilotes.html">Pilotes</a>
+      <a href="renseignement.html">Renseignement</a>
+      <a href="tours.html">Tours</a>
+      <a href="amiante.html">Amiante</a>
+      <a href="financement.html">Financement</a>
+      <a href="absences.html">Absences</a>
+      <a href="israeliens.html">Israéliens</a>
+      <a href="pentagon.html">Pentagone</a>
+      <a href="vol93.html">Vol 93</a>
+      <a href="ecole.html">École</a>
+      <a href="enquete.html">Enquête</a>
+      <a href="defense-aerienne.html">Défense aérienne</a>
+      <a href="en-bref.html">En bref</a>
+      <a href="sources.html">Sources</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-hero">
+  <div class="page-hero-bg" style="background-image:url('img/wtc7_fire.jpg')"></div>
+  <div class="page-hero-overlay"></div>
+  
+  <div class="page-hero-content">
+    <div class="hero-eyebrow">Repères · La journée</div>
+    <h1>La journée, minute par minute</h1>
+  </div>
+</div>
+
+<div class="page-content">
+
+  <p class="lede">De 7 h 59 à 10 h 28, tout se joue en <em>deux heures et demie</em>. Cette page remet les faits dans l'ordre, minute par minute, avec le trajet des quatre avions.</p>
+  <div class="keyfacts">
+    <div class="keyfact"><b>4</b><span>avions détournés en 74 minutes</span></div>
+    <div class="keyfact"><b>102 min</b><span>entre le premier impact et l'effondrement de la tour nord</span></div>
+    <div class="keyfact"><b>9 min</b><span>de préavis pour l'armée sur le premier vol, aucun sur les trois autres</span></div>
+    <div class="keyfact"><b>2 977</b><span>victimes, sans compter les 19 pirates de l'air</span></div>
+  </div>
+
+  <section class="scene3d-block fade-in" aria-label="Les trajectoires, minute par minute">
+    <div class="scene3d-head"><div class="section-label">Vue 3D · les quatre vols</div><h3>Les trajectoires, minute par minute</h3></div>
+    <div class="tl-controls">
+      <button class="tl-play" id="tlPlay" type="button">▶ Lecture</button>
+      <div class="tl-clock" id="tlClock" aria-live="off">10 h 10</div>
+      <input class="tl-range" id="tlRange" type="range" min="475" max="610" step="0.5" value="610" aria-label="Heure de la matinée">
+    </div>
+    <div class="tl-legend"><span style="--c:#e5ac3e"><i></i>American 11</span><span style="--c:#4a80b5"><i></i>United 175</span><span style="--c:#d9583b"><i></i>American 77</span><span style="--c:#6fae8a"><i></i>United 93</span></div>
+    <p class="tl-now" id="tlNow"></p>
+    <div class="scene3d" data-scene="flights"></div>
+    <p class="scene3d-note"><strong>Tracés simplifiés</strong> d'après le rapport de la Commission (chapitre 1) et les études de trajectoire du NTSB. Les positions intermédiaires sont approximatives et l'altitude est exagérée pour la lisibilité.</p>
+  </section>
+
+  <div class="section-label" style="margin-top:3.5rem">La journée, heure par heure</div>
+  <p style="color:var(--text3);font-size:0.82rem;margin-bottom:0.5rem">Touchez un événement pour placer la carte à cet instant. Heures de New York.</p>
+<ol class="timeline" id="timeline">
+  <li class="tl-phase" aria-hidden="true">Les décollages</li>
+  <li class="tl-item" data-t="479" style="--c:#e5ac3e" tabindex="0">
+    <div class="tl-time">7 h 59</div>
+    <div class="tl-body"><h3><span class="tl-tag">AA11</span>Le vol American 11 décolle de Boston</h3><p>92 personnes à bord, dont cinq pirates de l'air. Destination prévue : Los Angeles.</p></div>
+  </li>
+  <li class="tl-item" data-t="494" style="--c:#4a80b5" tabindex="0">
+    <div class="tl-time">8 h 14</div>
+    <div class="tl-body"><h3><span class="tl-tag">UA175</span>Le vol United 175 décolle de Boston</h3><p>65 personnes à bord. Au même moment, le vol 11 cesse de répondre au contrôle aérien : le détournement commence.</p></div>
+  </li>
+  <li class="tl-item" data-t="499" style="--c:#e5ac3e" tabindex="0">
+    <div class="tl-time">8 h 19</div>
+    <div class="tl-body"><h3><span class="tl-tag">AA11</span>Une hôtesse donne l'alerte</h3><p>Betty Ong appelle le centre de réservation d'American Airlines depuis l'arrière de l'appareil et décrit le détournement.</p></div>
+  </li>
+  <li class="tl-item" data-t="500" style="--c:#d9583b" tabindex="0">
+    <div class="tl-time">8 h 20</div>
+    <div class="tl-body"><h3><span class="tl-tag">AA77</span>Le vol American 77 décolle de Washington-Dulles</h3><p>64 personnes à bord, direction Los Angeles.</p></div>
+  </li>
+  <li class="tl-item" data-t="501" style="--c:#e5ac3e" tabindex="0">
+    <div class="tl-time">8 h 21</div>
+    <div class="tl-body"><h3><span class="tl-tag">AA11</span>Le transpondeur du vol 11 est coupé</h3><p>L'avion n'apparaît plus que comme un écho radar brut, sans identifiant ni altitude.</p></div>
+  </li>
+  <li class="tl-item" data-t="504" style="--c:#e5ac3e" tabindex="0">
+    <div class="tl-time">8 h 24</div>
+    <div class="tl-body"><h3><span class="tl-tag">AA11</span>« Nous avons des avions »</h3><p>Le centre de contrôle de Boston capte une annonce destinée aux passagers, émise par erreur sur la fréquence radio.</p></div>
+  </li>
+  <li class="tl-item" data-t="518" style="--c:#e5ac3e" tabindex="0">
+    <div class="tl-time">8 h 38</div>
+    <div class="tl-body"><h3><span class="tl-tag">AA11</span>Les militaires sont prévenus</h3><p>Le centre de Boston appelle directement le secteur de défense aérienne du nord-est (NEADS). C'est le premier avis reçu par l'armée, <a href="defense-aerienne.html">neuf minutes avant l'impact</a>.</p></div>
+  </li>
+  <li class="tl-item" data-t="522" style="--c:#6fae8a" tabindex="0">
+    <div class="tl-time">8 h 42</div>
+    <div class="tl-body"><h3><span class="tl-tag">UA93</span>Le vol United 93 décolle de Newark</h3><p>44 personnes à bord, avec plus de 25 minutes de retard sur l'horaire. Le vol 175 est détourné dans les minutes qui suivent.</p></div>
+  </li>
+  <li class="tl-phase" aria-hidden="true">New York</li>
+  <li class="tl-item is-major" data-t="526.7" style="--c:#e5ac3e" tabindex="0">
+    <div class="tl-time">8 h 46</div>
+    <div class="tl-body"><h3><span class="tl-tag">AA11</span>Le vol 11 percute la tour nord</h3><p>Impact entre les 93e et 99e étages. Au même instant, deux chasseurs F-15 reçoivent l'ordre de décoller de la base d'Otis, dans le Massachusetts ; ils sont en l'air à 8 h 53.</p></div>
+  </li>
+  <li class="tl-item" data-t="534" style="--c:#d9583b" tabindex="0">
+    <div class="tl-time">8 h 54</div>
+    <div class="tl-body"><h3><span class="tl-tag">AA77</span>Le vol 77 fait demi-tour</h3><p>Au-dessus de l'Ohio, l'appareil vire vers le sud puis vers l'est. Son transpondeur est coupé à 8 h 56 ; le contrôle aérien le perd de vue pendant plus d'une demi-heure.</p></div>
+  </li>
+  <li class="tl-item is-major" data-t="543.2" style="--c:#4a80b5" tabindex="0">
+    <div class="tl-time">9 h 03</div>
+    <div class="tl-body"><h3><span class="tl-tag">UA175</span>Le vol 175 percute la tour sud</h3><p>Impact entre les 77e et 85e étages, en direct à la télévision. L'armée n'est informée de ce second détournement qu'au moment de l'impact.</p></div>
+  </li>
+  <li class="tl-item" data-t="545" style="--c:#c8c0b2" tabindex="0">
+    <div class="tl-time">9 h 05</div>
+    <div class="tl-body"><h3>Le président est informé</h3><p>À Sarasota, en Floride, le chef de cabinet Andrew Card glisse à l'oreille de George W. Bush qu'un second avion a frappé. <a href="ecole.html">Il reste dans la classe</a> quelques minutes.</p></div>
+  </li>
+  <li class="tl-phase" aria-hidden="true">Washington et la Pennsylvanie</li>
+  <li class="tl-item" data-t="564" style="--c:#c8c0b2" tabindex="0">
+    <div class="tl-time">9 h 24</div>
+    <div class="tl-body"><h3>Les chasseurs de Langley reçoivent l'ordre de décoller</h3><p>L'ordre répond à une information erronée : le vol 11, déjà écrasé, volerait encore vers Washington. Les F-16 décollent à 9 h 30 et partent d'abord vers l'est, au-dessus de l'océan.</p></div>
+  </li>
+  <li class="tl-item" data-t="568" style="--c:#6fae8a" tabindex="0">
+    <div class="tl-time">9 h 28</div>
+    <div class="tl-body"><h3><span class="tl-tag">UA93</span>Le vol 93 est détourné</h3><p>Au-dessus de l'Ohio. Les contrôleurs de Cleveland entendent des bruits de lutte sur la fréquence.</p></div>
+  </li>
+  <li class="tl-item" data-t="574" style="--c:#d9583b" tabindex="0">
+    <div class="tl-time">9 h 34</div>
+    <div class="tl-body"><h3><span class="tl-tag">AA77</span>Le vol 77 entame un virage de 330°</h3><p>À huit kilomètres à l'ouest-sud-ouest du Pentagone, l'avion descend en tournant par la droite. L'armée apprend sa disparition à cette même minute, presque par hasard.</p></div>
+  </li>
+  <li class="tl-item is-major" data-t="577.8" style="--c:#d9583b" tabindex="0">
+    <div class="tl-time">9 h 37</div>
+    <div class="tl-body"><h3><span class="tl-tag">AA77</span>Le vol 77 percute le Pentagone</h3><p>L'appareil frappe la façade ouest au niveau du rez-de-chaussée, à environ 850 km/h. <a href="pentagon.html">Voir l'argument 10</a>.</p></div>
+  </li>
+  <li class="tl-item" data-t="582" style="--c:#c8c0b2" tabindex="0">
+    <div class="tl-time">9 h 42</div>
+    <div class="tl-body"><h3>Tous les avions doivent se poser</h3><p>Pour la première fois de son histoire, l'aviation civile américaine ordonne l'atterrissage immédiat de tous les appareils en vol : environ 4 500 avions.</p></div>
+  </li>
+  <li class="tl-item" data-t="597" style="--c:#6fae8a" tabindex="0">
+    <div class="tl-time">9 h 57</div>
+    <div class="tl-body"><h3><span class="tl-tag">UA93</span>Les passagers du vol 93 passent à l'assaut</h3><p>Informés par téléphone du sort des autres avions, ils tentent de reprendre le cockpit.</p></div>
+  </li>
+  <li class="tl-item is-major" data-t="599" style="--c:#c8c0b2" tabindex="0">
+    <div class="tl-time">9 h 59</div>
+    <div class="tl-body"><h3>La tour sud s'effondre</h3><p>56 minutes après l'impact. <a href="tours.html">Voir l'argument 05</a>.</p></div>
+  </li>
+  <li class="tl-item is-major" data-t="603.2" style="--c:#6fae8a" tabindex="0">
+    <div class="tl-time">10 h 03</div>
+    <div class="tl-body"><h3><span class="tl-tag">UA93</span>Le vol 93 s'écrase près de Shanksville</h3><p>À une vingtaine de minutes de vol de Washington. L'armée n'apprend le détournement qu'à 10 h 07, après l'écrasement. <a href="vol93.html">Voir l'argument 11</a>.</p></div>
+  </li>
+  <li class="tl-item" data-t="615" style="--c:#c8c0b2" tabindex="0">
+    <div class="tl-time">vers 10 h 15</div>
+    <div class="tl-body"><h3>L'autorisation d'abattre est donnée</h3><p>Depuis l'abri de la Maison-Blanche, le vice-président Cheney transmet l'autorisation d'abattre les avions détournés. Elle n'est pas relayée aux pilotes déjà en vol, et il n'y a plus d'avion à intercepter.</p></div>
+  </li>
+  <li class="tl-item is-major" data-t="628" style="--c:#c8c0b2" tabindex="0">
+    <div class="tl-time">10 h 28</div>
+    <div class="tl-body"><h3>La tour nord s'effondre</h3><p>102 minutes après l'impact.</p></div>
+  </li>
+  <li class="tl-phase" aria-hidden="true">La fin de journée</li>
+  <li class="tl-item is-major" data-t="1040" style="--c:#c8c0b2" tabindex="0">
+    <div class="tl-time">17 h 20</div>
+    <div class="tl-body"><h3>Le WTC 7 s'effondre</h3><p>Le bâtiment de 47 étages, évacué et en feu depuis la chute de la tour nord, s'effondre à son tour. <a href="wtc7.html">Voir l'argument 02</a>.</p></div>
+  </li>
+  <li class="tl-item" data-t="1230" style="--c:#c8c0b2" tabindex="0">
+    <div class="tl-time">20 h 30</div>
+    <div class="tl-body"><h3>Le président s'adresse au pays</h3><p>Bilan définitif : 2 977 morts, sans compter les 19 pirates de l'air.</p></div>
+  </li>
+</ol>
+
+</div>
+
+<section class="page-sources" id="sources-page">
+  <div class="page-sources-inner">
+    <h2>Sources de cette page</h2>
+    <ol><li><span><a href="https://9-11commission.gov/report/" target="_blank" rel="noopener">Commission nationale sur les attentats — Rapport final (2004)</a> <span class="src-kind">· Rapport officiel</span></span></li><li><span><a href="https://www.archives.gov/research/9-11" target="_blank" rel="noopener">Archives nationales américaines — dossiers de la Commission</a> <span class="src-kind">· Archives officielles</span></span></li><li><span><a href="https://www.nist.gov/el/final-reports-nist-world-trade-center-disaster-investigation" target="_blank" rel="noopener">NIST — Index de tous les rapports WTC (tours 1&amp;2 et WTC 7)</a> <span class="src-kind">· Rapport officiel</span></span></li><li><span>NTSB, <em>Flight Path Study</em> des vols American 11, United 175, American 77 et United 93 (19 février 2002).</span></li></ol>
+    <a class="src-all" href="sources.html">Voir l'index complet des sources →</a>
+    <p class="src-credits"><strong>Images :</strong> <a href="https://commons.wikimedia.org/wiki/File:LOC_unattributed_Ground_Zero_photos,_September_11,_2001_-_item_61.jpg" target="_blank" rel="noopener">Photo anonyme · Bibliothèque du Congrès</a> (domaine public). Fichiers issus de Wikimedia Commons.</p>
+  </div>
+</section>
+
+<div class="page-nav">
+  <a href="premisse.html" class="page-nav-prev"><span class="page-nav-label">Précédent</span><span class="page-nav-title">Prémisse géopolitique</span></a><a href="acier.html" class="page-nav-next"><span class="page-nav-label">Suivant</span><span class="page-nav-title">01 · Destruction des preuves</span></a>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <p>Dossier 11 · 09 · 2001 — Analyse critique et contradictoire</p>
+    <p class="footer-note">Ce site présente les arguments et contre-arguments dans un souci d'analyse rigoureuse. Il ne constitue pas une prise de position.</p>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+  const doc = document.documentElement;
+  const pct = (doc.scrollTop || document.body.scrollTop) / (doc.scrollHeight - doc.clientHeight) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+});
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+// Toggle for accordion cards
+function toggle(el) {
+  const body = el.nextElementSibling;
+  const isOpen = body.classList.contains('visible');
+  body.classList.toggle('visible', !isOpen);
+  el.classList.toggle('open', !isOpen);
+}
+</script>
+<script type="module" src="js/scenes.js"></script>
+<script>
+const EVENTS = [[479, "7 h 59", "Le vol American 11 décolle de Boston"], [494, "8 h 14", "Le vol United 175 décolle de Boston"], [499, "8 h 19", "Une hôtesse donne l'alerte"], [500, "8 h 20", "Le vol American 77 décolle de Washington-Dulles"], [501, "8 h 21", "Le transpondeur du vol 11 est coupé"], [504, "8 h 24", "« Nous avons des avions »"], [518, "8 h 38", "Les militaires sont prévenus"], [522, "8 h 42", "Le vol United 93 décolle de Newark"], [526.7, "8 h 46", "Le vol 11 percute la tour nord"], [534, "8 h 54", "Le vol 77 fait demi-tour"], [543.2, "9 h 03", "Le vol 175 percute la tour sud"], [545, "9 h 05", "Le président est informé"], [564, "9 h 24", "Les chasseurs de Langley reçoivent l'ordre de décoller"], [568, "9 h 28", "Le vol 93 est détourné"], [574, "9 h 34", "Le vol 77 entame un virage de 330°"], [577.8, "9 h 37", "Le vol 77 percute le Pentagone"], [582, "9 h 42", "Tous les avions doivent se poser"], [597, "9 h 57", "Les passagers du vol 93 passent à l'assaut"], [599, "9 h 59", "La tour sud s'effondre"], [603.2, "10 h 03", "Le vol 93 s'écrase près de Shanksville"], [615, "vers 10 h 15", "L'autorisation d'abattre est donnée"], [628, "10 h 28", "La tour nord s'effondre"], [1040, "17 h 20", "Le WTC 7 s'effondre"], [1230, "20 h 30", "Le président s'adresse au pays"]];
+document.addEventListener('scenes-ready', (e) => {
+  const s = e.detail.flights; if (!s) return;
+  const range = document.getElementById('tlRange'), clock = document.getElementById('tlClock'), now = document.getElementById('tlNow'), play = document.getElementById('tlPlay');
+  const items = [...document.querySelectorAll('.tl-item')];
+  const fmt = (t) => { const h = Math.floor(t / 60), m = Math.floor(t % 60); return h + ' h ' + String(m).padStart(2, '0'); };
+  function set(t, fromList) {
+    t = Math.max(475, Math.min(610, t)); range.value = t; s.setTime(t); clock.textContent = fmt(t);
+    let cur = null; for (const ev of EVENTS) if (ev[0] <= t + 0.01) cur = ev;
+    now.innerHTML = cur ? '<b>' + cur[1] + '</b>' + cur[2] : 'Avant le premier décollage.';
+    items.forEach((el) => el.classList.toggle('is-current', cur && +el.dataset.t === cur[0]));
+  }
+  let timer = null;
+  const stop = () => { clearInterval(timer); timer = null; play.textContent = '▶ Lecture'; };
+  play.addEventListener('click', () => {
+    if (timer) return stop();
+    if (+range.value >= 610) set(475);
+    play.textContent = '❚❚ Pause';
+    timer = setInterval(() => { const t = +range.value + 0.25; set(t); if (t >= 610) stop(); }, 50);
+  });
+  range.addEventListener('input', () => { stop(); set(+range.value); });
+  const go = (el) => { stop(); set(+el.dataset.t); document.querySelector('.scene3d-block').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+  items.forEach((el) => { if (+el.dataset.t <= 610) { el.addEventListener('click', (ev) => { if (!ev.target.closest('a')) go(el); }); el.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') go(el); }); } else el.style.cursor = 'default'; });
+  set(610);
+});
+</script>
+</body>
+</html>
